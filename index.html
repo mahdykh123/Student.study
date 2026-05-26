@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل النجاح الذكي - مخطط الدراسة العلمي</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .header p { font-size: 1.1em; opacity: 0.9; }
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-top: 10px;
+        }
+        .content { padding: 40px; }
+        .section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-right: 5px solid #2a5298;
+        }
+        .section h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .info-box {
+            background: #e3f2fd;
+            border-right: 4px solid #2196f3;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+            color: #1565c0;
+        }
+        .input-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .form-field label {
+            font-weight: bold;
+            color: #555;
+            font-size: 0.9em;
+        }
+        .form-field input, .form-field select {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        .form-field input:focus, .form-field select:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 0 3px rgba(42,82,152,0.1);
+        }
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(30,60,114,0.4);
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.85em;
+        }
+        .btn-warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        .items-list { margin-top: 20px; }
+        .item-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-right: 4px solid #2a5298;
+            transition: transform 0.2s;
+        }
+        .item-card:hover { transform: translateX(-5px); }
+        .item-info { display: flex; flex-direction: column; gap: 5px; }
+        .item-title { font-weight: bold; color: #333; font-size: 1.05em; }
+        .item-meta { color: #666; font-size: 0.85em; }
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .stat-box {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .stat-box h3 { font-size: 1.8em; margin-bottom: 5px; }
+        .stat-box p { opacity: 0.9; font-size: 0.9em; }
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        .schedule-table th {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 15px;
+            text-align: right;
+            font-weight: bold;
+        }
+        .schedule-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .schedule-table tr:hover { background: #f8f9fa; }
+        .day-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        .pomodoro-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            background: #fff3e0;
+            color: #e65100;
+        }
+        .time-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        .difficulty-easy { border-right-color: #4caf50 !important; }
+        .difficulty-medium { border-right-color: #ff9800 !important; }
+        .difficulty-hard { border-right-color: #f44336 !important; }
+        .difficulty-technical { border-right-color: #9c27b0 !important; }
+        .export-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .hidden { display: none; }
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+        .methodology {
+            background: #fff8e1;
+            border: 1px dashed #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .methodology h3 {
+            color: #f57f17;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        .methodology ul {
+            list-style: none;
+            padding: 0;
+        }
+        .methodology li {
+            padding: 5px 0;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .methodology li:before {
+            content: "📊 ";
+            margin-left: 5px;
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; max-width: 100%; }
+            .no-print { display: none !important; }
+            .section { break-inside: avoid; }
+        }
+        @media (max-width: 768px) {
+            .content { padding: 20px; }
+            .header h1 { font-size: 1.8em; }
+            .input-group { grid-template-columns: 1fr; }
+        }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .toast.show { opacity: 1; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>📚 دليل النجاح الذكي</h1>
+        <p>مخطط دراسي مبني على أبحاث علمية في تنظيم الوقت وسرعة القراءة</p>
+        <span class="badge">🍅 يعتمد على تقنية بومودورو</span>
+    </div>
+
+    <div class="content">
+        <!-- منهجية العمل -->
+        <div class="methodology no-print">
+            <h3>🔬 المنهجية العلمية المستخدمة في الحسابات</h3>
+            <ul>
+                <li>القراءة الخفيفة: 2 دقيقة/صفحة (250 كلمة/دقيقة)</li>
+                <li>الدراسة المتوسطة: 3.5 دقائق/صفحة (فهم + ملاحظات)</li>
+                <li>المواد التقنية: 5 دقائق/صفحة (تحليل + تطبيق)</li>
+                <li>الدراسة العميقة: 7 دقائق/صفحة (حفظ + مراجعة + تمارين)</li>
+                <li>تقنية بومودورو: 25 دقيقة عمل + 5 دقائق راحة، راحة طويلة 30 دقيقة كل 4 جلسات</li>
+            </ul>
+        </div>
+
+        <!-- الإعدادات العامة -->
+        <div class="section no-print">
+            <h2>⚙️ الإعدادات العامة</h2>
+            <div class="input-group">
+                <div class="form-field">
+                    <label>📅 عدد أيام الدراسة</label>
+                    <input type="number" id="totalDays" min="1" value="30">
+                </div>
+                <div class="form-field">
+                    <label>⏰ الحد الأقصى للساعات اليومية</label>
+                    <input type="number" id="maxHoursPerDay" min="1" max="16" value="4">
+                </div>
+                <div class="form-field">
+                    <label>🎯 أيام الراحة في الأسبوع</label>
+                    <input type="number" id="restDays" min="0" max="7" value="1">
+                </div>
+            </div>
+        </div>
+
+        <!-- إدارة المواد -->
+        <div class="section no-print">
+            <h2>📖 إضافة المواد الدراسية</h2>
+            <div class="info-box">
+                💡 <strong>نصيحة:</strong> اختر مستوى الصعوبة بدقة. المواد التقنية (رياضيات، فيزياء، برمجة) تحتاج وقت أطول بكثير من المواد النظرية.
+            </div>
+            <div class="input-group">
+                <div class="form-field">
+                    <label>📌 اسم المادة / الكتاب</label>
+                    <input type="text" id="subjectName" placeholder="مثال: الفيزياء - الميكانيكا">
+                </div>
+                <div class="form-field">
+                    <label>📄 عدد الصفحات</label>
+                    <input type="number" id="subjectPages" min="1" placeholder="مثال: 150">
+                </div>
+                <div class="form-field">
+                    <label>🧠 مستوى الصعوبة (يحدد الوقت/صفحة)</label>
+                    <select id="subjectDifficulty">
+                        <option value="easy">🟢 خفيف (2 د/صفحة) - رواية/قراءة سريعة</option>
+                        <option value="medium" selected>🟡 متوسط (3.5 د/صفحة) - دراسة عادية</option>
+                        <option value="hard">🔴 صعب (5 د/صفحة) - تحليل عميق</option>
+                        <option value="technical">🟣 تقني (7 د/صفحة) - رياضيات/برمجة</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="addSubject()">
+                ➕ إضافة المادة
+            </button>
+
+            <div class="items-list" id="subjectsList">
+                <div class="empty-state">
+                    <p>لم تضف أي مواد بعد. ابدأ بإضافة مادتك الأولى!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- الإحصائيات -->
+        <div class="stats-bar" id="statsBar" style="display: none;">
+            <div class="stat-box">
+                <h3 id="statSubjects">0</h3>
+                <p>مواد</p>
+            </div>
+            <div class="stat-box">
+                <h3 id="statPages">0</h3>
+                <p>صفحة إجمالية</p>
+            </div>
+            <div class="stat-box">
+                <h3 id="statTotalMinutes">0</h3>
+                <p>دقيقة إجمالية</p>
+            </div>
+            <div class="stat-box">
+                <h3 id="statPomodoros">0</h3>
+                <p>جلسة بومودورو</p>
+            </div>
+            <div class="stat-box">
+                <h3 id="statDays">0</h3>
+                <p>يوم دراسة</p>
+            </div>
+            <div class="stat-box">
+                <h3 id="statDailyHours">0</h3>
+                <p>ساعة/يوم</p>
+            </div>
+        </div>
+
+        <!-- الجدول -->
+        <div class="section" id="scheduleSection" style="display: none;">
+            <h2>📋 جدول الدراسة المقترح (بناءً على بومودورو)</h2>
+            <div style="overflow-x: auto;">
+                <table class="schedule-table" id="scheduleTable">
+                    <thead>
+                        <tr>
+                            <th>اليوم</th>
+                            <th>التاريخ</th>
+                            <th>المادة</th>
+                            <th>الصفحات</th>
+                            <th>جلسات بومودورو</th>
+                            <th>الوقت الفعلي</th>
+                            <th>الراحة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleBody">
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 10px; font-size: 0.9em; color: #2e7d32;">
+                <strong>💡 تفسير الجدول:</strong> كل "جلسة بومودورو" = 25 دقيقة تركيز + 5 دقائق راحة. الراحة الطويلة (30 دقيقة) تأتي تلقائياً بعد كل 4 جلسات.
+            </div>
+        </div>
+
+        <!-- ملخص المواد -->
+        <div class="section" id="summarySection" style="display: none;">
+            <h2>📊 ملخص احتياجات كل مادة</h2>
+            <div id="summaryContent"></div>
+        </div>
+
+        <!-- أزرار التصدير -->
+        <div class="export-buttons no-print" id="exportButtons" style="display: none;">
+            <button class="btn btn-success" onclick="exportToPDF()">
+                📄 تصدير PDF
+            </button>
+            <button class="btn btn-warning" onclick="exportToWord()">
+                📝 تصدير Word
+            </button>
+            <button class="btn btn-primary" onclick="window.print()">
+                🖨️ طباعة
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    // ===== البيانات العلمية المستخرجة من الأبحاث =====
+    const DIFFICULTY_DATA = {
+        easy: { 
+            name: 'خفيف', 
+            minutesPerPage: 2, 
+            color: '#4caf50',
+            desc: 'قراءة سريعة/رواية'
+        },
+        medium: { 
+            name: 'متوسط', 
+            minutesPerPage: 3.5, 
+            color: '#ff9800',
+            desc: 'دراسة عادية + ملاحظات'
+        },
+        hard: { 
+            name: 'صعب', 
+            minutesPerPage: 5, 
+            color: '#f44336',
+            desc: 'تحليل عميق + فهم'
+        },
+        technical: { 
+            name: 'تقني', 
+            minutesPerPage: 7, 
+            color: '#9c27b0',
+            desc: 'رياضيات/برمجة/تمارين'
+        }
+    };
+
+    const POMODORO_WORK = 25; // دقيقة عمل
+    const POMODORO_SHORT_BREAK = 5; // دقيقة راحة قصيرة
+    const POMODORO_LONG_BREAK = 30; // دقيقة راحة طويلة
+    const POMODORO_PER_BLOCK = 4; // عدد الجلسات قبل الراحة الطويلة
+
+    let subjects = [];
+    let schedule = [];
+    let startDate = new Date();
+
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function addSubject() {
+        const name = document.getElementById('subjectName').value.trim();
+        const pages = parseInt(document.getElementById('subjectPages').value);
+        const difficulty = document.getElementById('subjectDifficulty').value;
+
+        if (!name || !pages || pages < 1) {
+            showToast('❌ الرجاء إدخال اسم المادة وعدد الصفحات');
+            return;
+        }
+
+        const diffData = DIFFICULTY_DATA[difficulty];
+        const totalMinutes = Math.ceil(pages * diffData.minutesPerPage);
+        const pomodoros = Math.ceil(totalMinutes / POMODORO_WORK);
+
+        subjects.push({
+            id: Date.now(),
+            name,
+            pages,
+            difficulty,
+            totalMinutes,
+            pomodoros,
+            completed: 0
+        });
+
+        document.getElementById('subjectName').value = '';
+        document.getElementById('subjectPages').value = '';
+        
+        renderSubjects();
+        generateSchedule();
+        showToast(`✅ تمت الإضافة: ${name} (${totalMinutes} دقيقة = ${pomodoros} جلسة)`);
+    }
+
+    function removeSubject(id) {
+        subjects = subjects.filter(s => s.id !== id);
+        renderSubjects();
+        generateSchedule();
+        showToast('🗑️ تم حذف المادة');
+    }
+
+    function renderSubjects() {
+        const list = document.getElementById('subjectsList');
+        
+        if (subjects.length === 0) {
+            list.innerHTML = `<div class="empty-state"><p>لم تضف أي مواد بعد. ابدأ بإضافة مادتك الأولى!</p></div>`;
+            return;
+        }
+
+        list.innerHTML = subjects.map(subject => {
+            const diff = DIFFICULTY_DATA[subject.difficulty];
+            return `
+                <div class="item-card difficulty-${subject.difficulty}">
+                    <div class="item-info">
+                        <span class="item-title">${subject.name}</span>
+                        <span class="item-meta">
+                            ${subject.pages} صفحة | ${diff.name} (${diff.minutesPerPage} د/صفحة) | 
+                            ${subject.totalMinutes} دقيقة | ${subject.pomodoros} 🍅
+                        </span>
+                    </div>
+                    <button class="btn btn-danger" onclick="removeSubject(${subject.id})">حذف</button>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function calculatePomodoroTime(pomodoroCount) {
+        // حساب الوقت الكامل مع الراحات
+        let totalTime = 0;
+        let sessionsDone = 0;
+        
+        for (let i = 0; i < pomodoroCount; i++) {
+            totalTime += POMODORO_WORK; // 25 دقيقة عمل
+            sessionsDone++;
+            
+            if (sessionsDone % POMODORO_PER_BLOCK === 0) {
+                // راحة طويلة بعد كل 4 جلسات (ما عدا آخر جلسة)
+                if (i < pomodoroCount - 1) totalTime += POMODORO_LONG_BREAK;
+            } else if (i < pomodoroCount - 1) {
+                // راحة قصيرة بين الجلسات
+                totalTime += POMODORO_SHORT_BREAK;
+            }
+        }
+        
+        return totalTime;
+    }
+
+    function generateSchedule() {
+        if (subjects.length === 0) {
+            document.getElementById('statsBar').style.display = 'none';
+            document.getElementById('scheduleSection').style.display = 'none';
+            document.getElementById('summarySection').style.display = 'none';
+            document.getElementById('exportButtons').style.display = 'none';
+            return;
+        }
+
+        const totalDays = parseInt(document.getElementById('totalDays').value) || 30;
+        const maxHoursPerDay = parseInt(document.getElementById('maxHoursPerDay').value) || 4;
+        const restDaysPerWeek = parseInt(document.getElementById('restDays').value) || 1;
+
+        const maxMinutesPerDay = maxHoursPerDay * 60;
+        const totalPages = subjects.reduce((sum, s) => sum + s.pages, 0);
+        const totalMinutes = subjects.reduce((sum, s) => sum + s.totalMinutes, 0);
+        const totalPomodoros = subjects.reduce((sum, s) => sum + s.pomodoros, 0);
+        const totalScheduleMinutes = calculatePomodoroTime(totalPomodoros);
+        
+        // حساب الأيام الفعلية مع الراحة
+        const studyDaysPerWeek = 7 - restDaysPerWeek;
+        const actualStudyDays = Math.floor(totalDays * (studyDaysPerWeek / 7));
+        
+        // تحديث الإحصائيات
+        document.getElementById('statSubjects').textContent = subjects.length;
+        document.getElementById('statPages').textContent = totalPages;
+        document.getElementById('statTotalMinutes').textContent = totalMinutes;
+        document.getElementById('statPomodoros').textContent = totalPomodoros;
+        document.getElementById('statDays').textContent = actualStudyDays;
+        document.getElementById('statDailyHours').textContent = (totalScheduleMinutes / 60 / actualStudyDays).toFixed(1);
+        document.getElementById('statsBar').style.display = 'grid';
+
+        // إنشاء الجدول
+        schedule = [];
+        let currentDate = new Date(startDate);
+        let subjectQueue = [...subjects.map(s => ({...s, remainingPages: s.pages, remainingPomodoros: s.pomodoros}))];
+        
+        let day = 1;
+        let dayOfWeek = currentDate.getDay();
+        
+        while (day <= totalDays && subjectQueue.some(s => s.remainingPages > 0)) {
+            // تخطي أيام الراحة (افتراضياً الجمعة إذا كان يوم راحة)
+            let isRestDay = false;
+            if (restDaysPerWeek > 0) {
+                // نوزع أيام الراحة بشكل متساوٍ
+                const weekDay = (day - 1) % 7;
+                isRestDay = weekDay >= (7 - restDaysPerWeek);
+            }
+
+            if (!isRestDay) {
+                let dayMinutes = 0;
+                let dayPomodoros = 0;
+                let daySubjects = [];
+                
+                // نملأ اليوم حتى نصل للحد الأقصى
+                while (dayMinutes < maxMinutesPerDay && subjectQueue.some(s => s.remainingPages > 0)) {
+                    // نختار المادة التي لديها أكبر نسبة متبقية
+                    const availableSubjects = subjectQueue.filter(s => s.remainingPages > 0);
+                    if (availableSubjects.length === 0) break;
+                    
+                    // نختار المادة التي تتناسب مع الوقت المتبقي
+                    const subject = availableSubjects[0];
+                    const diff = DIFFICULTY_DATA[subject.difficulty];
+                    
+                    // كم صفحة نقدر ندرسها في الوقت المتبقي؟
+                    const remainingDayMinutes = maxMinutesPerDay - dayMinutes;
+                    const pagesCanDo = Math.floor(remainingDayMinutes / diff.minutesPerPage);
+                    
+                    if (pagesCanDo < 1) break;
+                    
+                    const assignPages = Math.min(pagesCanDo, subject.remainingPages, Math.ceil(subject.pages / Math.ceil(subject.pomodoros / 2)));
+                    const assignMinutes = Math.ceil(assignPages * diff.minutesPerPage);
+                    const assignPomodoros = Math.ceil(assignMinutes / POMODORO_WORK);
+                    
+                    if (assignPages > 0) {
+                        daySubjects.push({
+                            name: subject.name,
+                            pages: assignPages,
+                            pomodoros: assignPomodoros,
+                            minutes: assignMinutes,
+                            difficulty: subject.difficulty,
+                            color: diff.color
+                        });
+                        
+                        subject.remainingPages -= assignPages;
+                        subject.remainingPomodoros -= assignPomodoros;
+                        dayMinutes += assignMinutes;
+                        dayPomodoros += assignPomodoros;
+                    } else {
+                        break;
+                    }
+                    
+                    // إعادة ترتيب المواد (round-robin)
+                    const idx = subjectQueue.findIndex(s => s.id === subject.id);
+                    if (idx > -1) {
+                        const item = subjectQueue.splice(idx, 1)[0];
+                        subjectQueue.push(item);
+                    }
+                }
+
+                if (daySubjects.length > 0) {
+                    const dayTotalTime = calculatePomodoroTime(dayPomodoros);
+                    const workTime = dayPomodoros * POMODORO_WORK;
+                    const breakTime = dayTotalTime - workTime;
+                    
+                    schedule.push({
+                        day,
+                        date: new Date(currentDate),
+                        subjects: daySubjects,
+                        totalPomodoros: dayPomodoros,
+                        workMinutes: workTime,
+                        breakMinutes: breakTime,
+                        totalMinutes: dayTotalTime
+                    });
+                }
+            }
+
+            currentDate.setDate(currentDate.getDate() + 1);
+            day++;
+        }
+
+        renderSchedule();
+        renderSummary();
+    }
+
+    function renderSchedule() {
+        const tbody = document.getElementById('scheduleBody');
+        
+        if (schedule.length === 0) return;
+
+        tbody.innerHTML = schedule.map((item, idx) => {
+            const dateStr = item.date.toLocaleDateString('ar-SA', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            return item.subjects.map((sub, subIdx) => {
+                const isFirst = subIdx === 0;
+                const rowSpan = item.subjects.length;
+                
+                const dayCell = isFirst ? `
+                    <td rowspan="${rowSpan}"><span class="day-badge">اليوم ${item.day}</span></td>
+                    <td rowspan="${rowSpan}">${dateStr}</td>
+                ` : '';
+                
+                const hours = Math.floor(sub.minutes / 60);
+                const mins = sub.minutes % 60;
+                const timeStr = hours > 0 ? `${hours}س ${mins}د` : `${mins}د`;
+                
+                return `
+                    <tr>
+                        ${dayCell}
+                        <td><strong style="color: ${sub.color}">${sub.name}</strong></td>
+                        <td>${sub.pages} صفحة</td>
+                        <td><span class="pomodoro-badge">${sub.pomodoros} 🍅</span></td>
+                        <td><span class="time-badge">${timeStr}</span></td>
+                        ${isFirst ? `<td rowspan="${rowSpan}">+${Math.floor(item.breakMinutes / 60)}س ${item.breakMinutes % 60}د راحة</td>` : ''}
+                    </tr>
+                `;
+            }).join('');
+        }).join('');
+
+        document.getElementById('scheduleSection').style.display = 'block';
+        document.getElementById('exportButtons').style.display = 'flex';
+    }
+
+    function renderSummary() {
+        const container = document.getElementById('summaryContent');
+        
+        const html = subjects.map(sub => {
+            const diff = DIFFICULTY_DATA[sub.difficulty];
+            const totalPomoTime = calculatePomodoroTime(sub.pomodoros);
+            const hours = Math.floor(totalPomoTime / 60);
+            const mins = totalPomoTime % 60;
+            
+            return `
+                <div class="item-card" style="border-right-color: ${diff.color}; margin-bottom: 10px;">
+                    <div class="item-info">
+                        <span class="item-title" style="color: ${diff.color}">${sub.name}</span>
+                        <span class="item-meta">
+                            ${sub.pages} صفحة | ${sub.totalMinutes} دقيقة دراسة | 
+                            ${sub.pomodoros} جلسة بومودورو | الوقت الكامل: ${hours}س ${mins}د (مع الراحات)
+                        </span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+        
+        container.innerHTML = html;
+        document.getElementById('summarySection').style.display = 'block';
+    }
+
+    function exportToPDF() {
+        window.print();
+    }
+
+    function exportToWord() {
+        const totalDays = document.getElementById('totalDays').value;
+        const maxHours = document.getElementById('maxHoursPerDay').value;
+        
+        let html = `
+            <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+            <head>
+                <meta charset="utf-8">
+                <title>جدول الدراسة - دليل النجاح الذكي</title>
+                <style>
+                    body { font-family: Arial; direction: rtl; }
+                    table { border-collapse: collapse; width: 100%; }
+                    th, td { border: 1px solid #000; padding: 8px; text-align: right; }
+                    th { background-color: #1e3c72; color: white; }
+                    h1 { text-align: center; color: #1e3c72; }
+                    .info { margin: 10px 0; padding: 10px; background: #f0f0f0; }
+                </style>
+            </head>
+            <body>
+                <h1>📚 دليل النجاح الذكي - جدول الدراسة</h1>
+                <div class="info">
+                    <p><strong>الأيام:</strong> ${totalDays} | <strong>الساعات اليومية القصوى:</strong> ${maxHours}</p>
+                    <p><strong>المنهجية:</strong> تقنية بومودورو (25 دقيقة عمل + 5 دقائق راحة)</p>
+                </div>
+                <table>
+                    <tr>
+                        <th>اليوم</th>
+                        <th>التاريخ</th>
+                        <th>المادة</th>
+                        <th>الصفحات</th>
+                        <th>جلسات بومودورو</th>
+                        <th>الوقت</th>
+                    </tr>
+        `;
+
+        schedule.forEach(item => {
+            const dateStr = item.date.toLocaleDateString('ar-SA');
+            item.subjects.forEach(sub => {
+                const hours = Math.floor(sub.minutes / 60);
+                const mins = sub.minutes % 60;
+                const timeStr = hours > 0 ? `${hours}س ${mins}د` : `${mins}د`;
+                
+                html += `
+                    <tr>
+                        <td>اليوم ${item.day}</td>
+                        <td>${dateStr}</td>
+                        <td>${sub.name}</td>
+                        <td>${sub.pages} صفحة</td>
+                        <td>${sub.pomodoros} جلسة</td>
+                        <td>${timeStr}</td>
+                    </tr>
+                `;
+            });
+        });
+
+        html += `</table></body></html>`;
+
+        const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `جدول_الدراسة_${new Date().toLocaleDateString('ar-SA')}.doc`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        
+        showToast('✅ تم تصدير ملف Word بنجاح');
+    }
+
+    // تحديث الجدول عند تغيير الإعدادات
+    ['totalDays', 'maxHoursPerDay', 'restDays'].forEach(id => {
+        document.getElementById(id).addEventListener('change', generateSchedule);
+    });
+
+    // حفظ/تحميل البيانات
+    window.addEventListener('load', () => {
+        const saved = localStorage.getItem('smartStudyPlan');
+        if (saved) {
+            const data = JSON.parse(saved);
+            subjects = data.subjects || [];
+            document.getElementById('totalDays').value = data.totalDays || 30;
+            document.getElementById('maxHoursPerDay').value = data.maxHoursPerDay || 4;
+            document.getElementById('restDays').value = data.restDays || 1;
+            renderSubjects();
+            generateSchedule();
+        }
+    });
+
+    window.addEventListener('beforeunload', () => {
+        localStorage.setItem('smartStudyPlan', JSON.stringify({
+            subjects,
+            totalDays: document.getElementById('totalDays').value,
+            maxHoursPerDay: document.getElementById('maxHoursPerDay').value,
+            restDays: document.getElementById('restDays').value
+        }));
+    });
+</script>
+
+</body>
+</html>
